@@ -1,5 +1,5 @@
 #!/bin/bash
-# Table 2 at p = 500 / 1000 / 2000 with a reduced set of variables (special treatment, t2sub_v2_run.py): generate the p = 1000 and
+# Table 2 at p = 500 / 1000 / 2000 with a reduced set of variables (exploration, t2sub_v2_run.py): generate the p = 1000 and
 # p = 2000 datasets (deterministic in the seed; existing folders are skipped), then step 1 and step 2 on the roles and scr20 sets,
 # without and with the treatment / outcome mask, seeds 1-3. CPU only.
 #SBATCH -J t2sub_v2

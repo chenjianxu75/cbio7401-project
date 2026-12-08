@@ -12,10 +12,13 @@ The runs used the SIGMA authors' archived code, which has not been released. Thi
 written for the reproduction (dataset-generation wrappers, baselines, drivers, scoring, aggregation and analyses), the
 cluster job scripts and the aggregated results. To rerun the SIGMA parts:
 
-1. Request the code from the paper's corresponding authors.
-2. Put the archived scripts in `code/sigma/`, next to the four scripts already there. `docs/sigma_archive_sha256.json`
-   lists the archive files used here with their sha256, so you can check that you have the same version.
-3. Apply the changes listed in `docs/DEVIATIONS.md`.
+1. Request the code from the paper's corresponding authors. `docs/sigma_archive_sha256.json` lists the archive files
+   used here with their sha256, so you can check that you have the same version.
+2. Put the archive, unchanged, in `code/sigma_original/`: four scripts load it from there (`table1_baselines_archive.py`,
+   `table1_deepmed_sweep.py`, `table1_per_dag.py`, `tests/check_regenerate_archive_dataset.py`).
+3. Put a second copy in `code/sigma/`, next to the four scripts already there, and apply the changes listed in
+   `docs/DEVIATIONS.md`. The remaining scripts and most job scripts use this copy; the jobs that rerun the archived
+   exploration script expect it, unchanged, at `code/stage2_explore.py`.
 
 The batched re-implementation of Flow-SEM used at p >= 1000 (`flowsem_batched.py`, switched on with
 `SIGMA_FLOWSEM_IMPL=batched`) is derived from SIGMA's code and is not included either. The dataset generator is part of
@@ -26,7 +29,8 @@ SIGMA's code, so generating data also needs it.
 ```
 code/sigma/            our scripts around SIGMA's code: dataset generation (make_datasets.py, make_paper_datasets.py),
                        scoring of SIGMA's graphs (eval_sigma_discovery.py) and Monte Carlo ground truth for pathway
-                       effects (path_ground_truth.py); SIGMA's own scripts go here
+                       effects (path_ground_truth.py); SIGMA's patched scripts go here (the unchanged archive goes
+                       in code/sigma_original/)
 code/baselines/        PC, NOTEARS, ICA-LiNGAM, GraN-DAG and DECI drivers; DeepMed-style mediation baselines (Table 1)
 code/common/           graph metrics
 code/tests/            checks that the vectorised VAE loss matches the archived step 1 and that the archived generator
@@ -98,7 +102,7 @@ python code/table2_path_definitions.py
 
 ## Not included
 
-- SIGMA's archived code and the batched Flow-SEM derived from it (see above).
+- SIGMA's archived code, and the batched Flow-SEM derived from it with its timing benchmark (see above).
 - Datasets and run outputs (about 6 GB). Once SIGMA's code is in place, the commands above and the job scripts
   regenerate them.
 - The authors' archived data and logged runs. The scripts that read them (`score_archive_*.py`, `sigma_metrics_paper.py`,

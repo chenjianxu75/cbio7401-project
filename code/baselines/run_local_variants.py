@@ -1,6 +1,6 @@
 """Table 5 baselines: more settings of PC, NOTEARS and ICA-LiNGAM, run locally (2026-11-25, search toward the paper's cells).
 
-Asked for on 2026-11-25: bring each baseline close to the paper on every dataset. Each variant is one folder under
+Analysis: how close each baseline can be brought to the paper on every dataset (selection on the target). Each variant is one folder under
 runs/sigma_r3/data_stated/<dataset>/baselines/, which code/baseline_per_dataset_select.py reads:
     pc_in<input>_k<max_k>_a<alpha>[_n<n>d<draw>]   causal-learn PC, Fisher-z, stable, uc_rule 0, uc_priority 2; k "all" = no limit
     notears_in<input>_l<lambda1>[_n<n>d<draw>]     vendored linear NOTEARS, l2 loss, w_threshold 0 (raw W saved, thresholds later)

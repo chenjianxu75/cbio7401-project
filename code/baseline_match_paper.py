@@ -1,6 +1,6 @@
 """Table 5 baselines: settings of each method under which its mean scores come close to the paper's (search on the target).
 
-Asked for on 2026-11-24: PC, DECI, ICA-LiNGAM and NOTEARS score above the paper with library defaults; find settings that bring
+With library defaults PC, DECI, ICA-LiNGAM and NOTEARS score above the paper; this analysis finds settings that bring
 them to the paper's level. This pass needs no retraining; it varies the read-out parameter of each method's saved output:
     NOTEARS     threshold on |W| (library default 0.3)
     ICA-LiNGAM  threshold on |B| (library default: any non-zero entry after its adaptive-lasso pruning)

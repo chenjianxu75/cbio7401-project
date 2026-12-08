@@ -1,6 +1,6 @@
 """Table 5 (SIGMA), per dataset: the training seed whose numbers come closest to the paper's row (selection on the target).
 
-Special treatment asked for on 2026-11-24 ("at least once" per number): for each of the ten datasets (seed-123 data, stated settings,
+Analysis of whether each printed number is reached by some training seed: for each of the ten datasets (seed-123 data, stated settings,
 Appendix hyper-parameters), every available torch seed is read at the tau of best orientation F1 (adjacency and orientation F1)
 with causal accuracy at its own best tau, and the seed with the smallest largest gap to the paper's three numbers is kept.
 LowDim-L in the paper is the archived dataset, whose row the archived weights give exactly (code/sigma_metrics_paper.py);

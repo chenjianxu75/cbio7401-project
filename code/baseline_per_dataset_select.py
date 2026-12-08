@@ -1,8 +1,8 @@
 """Table 5 baselines: for each method and dataset, the saved setting closest to the paper's cell (selection on the target).
 
-Asked for on 2026-11-25: bring the baselines close to the paper on each dataset, not only on the mean (REPORT_NOTES item 23).
+Analysis: how close the baselines can be brought to the paper on each dataset, not only on the mean.
 Each (method, dataset) gets the candidate with the smallest largest gap of the three metrics to the paper's cell, as SIGMA's
-closest seed does (item 18). Ties go to the smaller mean gap. Candidates are every output folder under
+closest seed does (code/table5_per_dataset_match.py). Ties go to the smaller mean gap. Candidates are every output folder under
 runs/sigma_r3/data_stated/<dataset>/baselines/ whose name starts with the method's prefix:
     notears*    pred_weights.csv at thresholds TW on |W|, else pred_adj.csv
     icalingam*  pred_weights.csv at thresholds TW on |B|, else pred_adj.csv

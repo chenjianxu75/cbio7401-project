@@ -1,4 +1,4 @@
-"""Table 5 baselines at the settings of REPORT_NOTES item 23: the gap to the paper on each dataset, not only on the mean.
+"""Table 5 baselines at the settings found by code/baseline_match_paper.py: the gap to the paper on each dataset, not only on the mean.
 
 Settings (one per method, chosen on the paper's means by code/baseline_match_paper.py):
     PC          max_k = 0, alpha 0.001, undirected edges dropped

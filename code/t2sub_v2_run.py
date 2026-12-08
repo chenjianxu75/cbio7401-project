@@ -1,4 +1,4 @@
-"""Table 2 at p = 500 / 1000 / 2000 with a reduced set of variables, from the raw data (special treatment; runs on the cluster).
+"""Table 2 at p = 500 / 1000 / 2000 with a reduced set of variables, from the raw data (exploration; runs on the cluster).
 
 Unlike t2sub_run.py, step 1 runs on the reduced set too, so no full-width imputation (or large GPU) is needed:
     1. variable set from the raw data with missing values:
