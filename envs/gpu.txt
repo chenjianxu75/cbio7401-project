@@ -1,0 +1,10 @@
+# GPU environment on the clusters (Python 3.12.14): SIGMA steps 1-2  (PY_GPU in the job scripts)
+torch==2.7.1          # +cu126 build
+numpy==1.26.4
+pandas==3.0.6
+scipy==1.15.3
+scikit-learn==1.9.1
+networkx==3.6.1
+tqdm==4.70.1
+matplotlib==3.11.2
+# optional: cdt (the archived step 2 tries cdt.metrics.SHD and continues without it)

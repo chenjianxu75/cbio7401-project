@@ -1,0 +1,12 @@
+# DECI environment on the clusters (Python 3.10.21): DECI, GraN-DAG, SIGMA steps 4-5  (PY_DECI in the job scripts)
+torch==2.0.0          # CPU build
+numpy==1.26.4
+pandas==1.5.3
+scipy==1.15.3
+scikit-learn==1.7.2
+networkx==3.4.2
+causica==0.4.5
+pytorch-lightning==2.1.2
+tqdm==4.70.1
+matplotlib==3.10.9
+# GraN-DAG: gcastle==1.0.3, installed into $R/pylib, which the job scripts put on PYTHONPATH

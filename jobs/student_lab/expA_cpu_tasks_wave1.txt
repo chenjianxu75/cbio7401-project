@@ -1,0 +1,12 @@
+LowDim-L_s2025 deci
+LowDim-D_s2025 deci
+LowDim-N_s2025 deci
+LowDim-P_s2025 deci
+MidDim-C_s2025 deci
+MidDim-D_s2025 deci
+LowDim-L_s2025 grandag
+LowDim-D_s2025 grandag
+LowDim-N_s2025 grandag
+LowDim-P_s2025 grandag
+MidDim-C_s2025 grandag
+MidDim-D_s2025 grandag

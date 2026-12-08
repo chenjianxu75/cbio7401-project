@@ -1,0 +1,83 @@
+# Job B: DECI at p = 200 first, then GraN-DAG on the LowDim datasets, DECI on the mean-imputed input, DECI seeds on LowDim-D (2026-11-25)
+HigDim-S_s123 deci vae 3000 234 0.03 50
+HigDim-S_s123 deci vae 2000 234 0.1 50
+HigDim-S_s123 deci vae 1000 234 0.1 50
+HigDim-S_s123 deci vae 1000 234 1 50
+HigDim-S_s123 deci mean 3000 234 0.03 50
+HigDim-S_s123 deci mean 2000 234 0.1 50
+HigDim-S_s123 deci mean 1000 234 0.1 50
+HigDim-S_s123 deci mean 1000 234 1 50
+HigDim-D_s123 deci vae 3000 234 0.03 50
+HigDim-D_s123 deci vae 2000 234 0.1 50
+HigDim-D_s123 deci vae 1000 234 0.1 50
+HigDim-D_s123 deci vae 1000 234 1 50
+HigDim-D_s123 deci mean 3000 234 0.03 50
+HigDim-D_s123 deci mean 2000 234 0.1 50
+HigDim-D_s123 deci mean 1000 234 0.1 50
+HigDim-D_s123 deci mean 1000 234 1 50
+LowDim-L-k3_s123 grandag vae 0
+LowDim-L-k3_s123 grandag vae 1
+LowDim-L-k3_s123 grandag vae 2
+LowDim-L-k3_s123 grandag vae 3
+LowDim-L-k3_s123 grandag mean 0
+LowDim-L-k3_s123 grandag mean 1
+LowDim-N-k3_s123 grandag vae 0
+LowDim-N-k3_s123 grandag vae 1
+LowDim-N-k3_s123 grandag vae 2
+LowDim-N-k3_s123 grandag vae 3
+LowDim-N-k3_s123 grandag mean 0
+LowDim-N-k3_s123 grandag mean 1
+LowDim-P-k3_s123 grandag vae 0
+LowDim-P-k3_s123 grandag vae 1
+LowDim-P-k3_s123 grandag vae 2
+LowDim-P-k3_s123 grandag vae 3
+LowDim-P-k3_s123 grandag mean 0
+LowDim-P-k3_s123 grandag mean 1
+LowDim-D-k3_s123 grandag vae 0
+LowDim-D-k3_s123 grandag vae 1
+LowDim-D-k3_s123 grandag vae 2
+LowDim-D-k3_s123 grandag vae 3
+LowDim-D-k3_s123 grandag mean 0
+LowDim-D-k3_s123 grandag mean 1
+MidDim-S_s123 deci mean 2000 234 1 500
+MidDim-S_s123 deci mean 1000 234 1 500
+MidDim-S_s123 deci mean 500 234 1 500
+MidDim-D_s123 deci mean 2000 234 1 500
+MidDim-D_s123 deci mean 1000 234 1 500
+MidDim-D_s123 deci mean 500 234 1 500
+MidDim-P_s123 deci mean 2000 234 1 500
+MidDim-P_s123 deci mean 1000 234 1 500
+MidDim-P_s123 deci mean 500 234 1 500
+MidDim-C_s123 deci mean 2000 234 1 500
+MidDim-C_s123 deci mean 1000 234 1 500
+MidDim-C_s123 deci mean 500 234 1 500
+LowDim-L-k3_s123 deci mean 2000 234 1 500
+LowDim-L-k3_s123 deci mean 1000 234 1 500
+LowDim-L-k3_s123 deci mean 500 234 1 500
+LowDim-N-k3_s123 deci mean 2000 234 1 500
+LowDim-N-k3_s123 deci mean 1000 234 1 500
+LowDim-N-k3_s123 deci mean 500 234 1 500
+LowDim-P-k3_s123 deci mean 2000 234 1 500
+LowDim-P-k3_s123 deci mean 1000 234 1 500
+LowDim-P-k3_s123 deci mean 500 234 1 500
+LowDim-D-k3_s123 deci mean 2000 234 1 500
+LowDim-D-k3_s123 deci mean 1000 234 1 500
+LowDim-D-k3_s123 deci mean 500 234 1 500
+LowDim-D-k3_s123 deci vae 2000 1 1 500
+LowDim-D-k3_s123 deci vae 1000 1 1 500
+LowDim-D-k3_s123 deci vae 500 1 1 500
+LowDim-D-k3_s123 deci vae 2000 2 1 500
+LowDim-D-k3_s123 deci vae 1000 2 1 500
+LowDim-D-k3_s123 deci vae 500 2 1 500
+LowDim-D-k3_s123 deci vae 2000 3 1 500
+LowDim-D-k3_s123 deci vae 1000 3 1 500
+LowDim-D-k3_s123 deci vae 500 3 1 500
+LowDim-D-k3_s123 deci vae 2000 4 1 500
+LowDim-D-k3_s123 deci vae 1000 4 1 500
+LowDim-D-k3_s123 deci vae 500 4 1 500
+LowDim-D-k3_s123 deci vae 2000 5 1 500
+LowDim-D-k3_s123 deci vae 1000 5 1 500
+LowDim-D-k3_s123 deci vae 500 5 1 500
+LowDim-D-k3_s123 deci vae 2000 6 1 500
+LowDim-D-k3_s123 deci vae 1000 6 1 500
+LowDim-D-k3_s123 deci vae 500 6 1 500

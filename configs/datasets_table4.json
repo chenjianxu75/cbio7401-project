@@ -1,0 +1,27 @@
+{
+  "_source": "Paper Appendix E.3, Table 4 (rows in the table's order; Table 5's 'Dataset k' is taken to be row k).",
+  "_shared": {
+    "n": 6000,
+    "avg_degree": 3,
+    "target_nde_range": [0.2, 0.4],
+    "target_nie_range": [0.15, 0.3],
+    "_notes": [
+      "avg_degree is passed to the archived generator's avg_degree argument (edge prob k/(p-1)); the realised mean in-degree is about k/2.",
+      "Variable mix 60/30/10, 5 category levels max, 10% MAR missingness and the noise mix are fixed inside the archived generator.",
+      "Effect ranges are passed as the generator's raw NDE/NIE targets (the paper calls them standard-deviation ranges)."
+    ]
+  },
+  "seeds": [2025],
+  "datasets": [
+    {"name": "LowDim-L", "table5": "Dataset 1",  "p": 20,  "rho": 0.0, "kappa": 1, "ell": 3},
+    {"name": "LowDim-N", "table5": "Dataset 2",  "p": 20,  "rho": 0.5, "kappa": 1, "ell": 3},
+    {"name": "LowDim-P", "table5": "Dataset 3",  "p": 20,  "rho": 0.5, "kappa": 2, "ell": 2},
+    {"name": "LowDim-D", "table5": "Dataset 4",  "p": 20,  "rho": 0.5, "kappa": 1, "ell": 6},
+    {"name": "MidDim-S", "table5": "Dataset 5",  "p": 100, "rho": 0.5, "kappa": 1, "ell": 3},
+    {"name": "MidDim-D", "table5": "Dataset 6",  "p": 100, "rho": 0.5, "kappa": 1, "ell": 6},
+    {"name": "HigDim-S", "table5": "Dataset 7",  "p": 200, "rho": 0.5, "kappa": 1, "ell": 3},
+    {"name": "HigDim-D", "table5": "Dataset 8",  "p": 200, "rho": 0.5, "kappa": 1, "ell": 6},
+    {"name": "MidDim-P", "table5": "Dataset 9",  "p": 100, "rho": 0.5, "kappa": 2, "ell": 2},
+    {"name": "MidDim-C", "table5": "Dataset 10", "p": 50,  "rho": 0.5, "kappa": 1, "ell": 6}
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "_source": "Recovered with code/search_paper_dataset_args.py: seed 123 gives the treatment and outcome the paper's Appendix E names for all nine described datasets, and 34 of the 37 named mediators. k, npp (num_parallel_paths) and ell (max_chain_mediators) below are the values under which the named mediators lie on X -> Y paths. For p = 20 both k = 2 and k = 3 match, so both are run.",
+  "seed": 123,
+  "variants": {
+    "stated": {"_note": "what the paper states: Table 4 n and rho, target ranges of Appendix E", "n": 6000, "rho": null, "nde": [0.2, 0.4], "nie": [0.15, 0.3]},
+    "archive": {"_note": "what the archived dataset used: n = 10000, the generator's hard-coded rho = 0.4, the __main__ ranges", "n": 10000, "rho": 0.4, "nde": [0.2, 0.5], "nie": [0.1, 0.3]}
+  },
+  "datasets": [
+    {"name": "LowDim-L", "p": 20, "k": 2, "npp": 2, "ell": 1, "rho": 0.0},
+    {"name": "LowDim-N", "p": 20, "k": 2, "npp": 2, "ell": 1, "rho": 0.5},
+    {"name": "LowDim-P", "p": 20, "k": 2, "npp": 2, "ell": 2, "rho": 0.5},
+    {"name": "LowDim-D", "p": 20, "k": 2, "npp": 4, "ell": 4, "rho": 0.5},
+    {"name": "LowDim-L-k3", "paper": "LowDim-L", "p": 20, "k": 3, "npp": 2, "ell": 1, "rho": 0.0},
+    {"name": "LowDim-N-k3", "paper": "LowDim-N", "p": 20, "k": 3, "npp": 2, "ell": 1, "rho": 0.5},
+    {"name": "LowDim-P-k3", "paper": "LowDim-P", "p": 20, "k": 3, "npp": 2, "ell": 2, "rho": 0.5},
+    {"name": "LowDim-D-k3", "paper": "LowDim-D", "p": 20, "k": 3, "npp": 4, "ell": 4, "rho": 0.5},
+    {"name": "MidDim-C", "p": 50, "k": 2, "npp": 3, "ell": 2, "rho": 0.5},
+    {"name": "MidDim-S", "p": 100, "k": 3, "npp": 1, "ell": 1, "rho": 0.5},
+    {"name": "MidDim-D", "p": 100, "k": 3, "npp": 1, "ell": 4, "rho": 0.5},
+    {"name": "MidDim-P", "p": 100, "k": 3, "npp": 2, "ell": 2, "rho": 0.5},
+    {"name": "HigDim-S", "p": 200, "k": 3, "npp": 1, "ell": 1, "rho": 0.5},
+    {"name": "HigDim-D", "p": 200, "k": 3, "npp": 1, "ell": 4, "rho": 0.5}
+  ]
+}

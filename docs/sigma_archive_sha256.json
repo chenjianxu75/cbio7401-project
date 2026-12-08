@@ -1,0 +1,97 @@
+[
+  {
+    "file": "analyze_graph_roles.py",
+    "bytes": 4150,
+    "sha256": "025695eb4c1b42ba2bab649b600cc7e00be4e9ab05f73b73fbef4df7d7f41489"
+  },
+  {
+    "file": "check_step4.py",
+    "bytes": 4947,
+    "sha256": "d2bd0bc6e0d3dc20f36effc860b2e1b1ab16f021a019b8a5c300da3b3720daf1"
+  },
+  {
+    "file": "data_generate.py",
+    "bytes": 56849,
+    "sha256": "f723839cec8c87ca1d423fd65e490963a090efa3c1fd98d9f916d207fe1e6567"
+  },
+  {
+    "file": "demo.py",
+    "bytes": 23476,
+    "sha256": "441543e188fa0349e98a4601c58050710e5756e5d966ee76ee697e5ecb8f878f"
+  },
+  {
+    "file": "evaluate_thresholds.py",
+    "bytes": 5289,
+    "sha256": "9e3f4f30eb8d05d172a7ef2ba6f37c3432eeae8a7f0bcef6b229113d5ffbc4b0"
+  },
+  {
+    "file": "real_NIE.py",
+    "bytes": 25719,
+    "sha256": "dc879945e83051295def97af6400be91e7aa0ea04c4460f59bc9edf1788836d0"
+  },
+  {
+    "file": "sg_rma_step1_imputation_vae.py",
+    "bytes": 29868,
+    "sha256": "a5ce414af0b1cf0ebdf62c1130806eb962c45f7dd8f4b56cee1c2f0b872078bb"
+  },
+  {
+    "file": "sg_rma_step2_structure_discovery.py",
+    "bytes": 24597,
+    "sha256": "0ee269e244d82630814bf68c3cc2d777e4569bf00377eea7b2d754d02b199aa2"
+  },
+  {
+    "file": "sg_rma_step2b_graph_sampling.py",
+    "bytes": 7782,
+    "sha256": "725525f5fc8a46f1f57a6b1b1c4b8c6f9778304d09f4f8d684629cea881d11b1"
+  },
+  {
+    "file": "sg_rma_step3_path_identification.py",
+    "bytes": 8920,
+    "sha256": "4a5b3eb79f6a7700463be98f409dc6d240b2516ed84f96434cefdc0fd473c421"
+  },
+  {
+    "file": "sg_rma_step4_auxiliary_estimation_temp.py",
+    "bytes": 96031,
+    "sha256": "88d0c38e03ff949495e99273a78c3055f36216029d006ed90beb3b40612b6939"
+  },
+  {
+    "file": "sg_rma_step4_auxiliary_estimation.py",
+    "bytes": 64001,
+    "sha256": "3aa4933cb50f2a24b120cd73b93690d010915b51adf0594cdaaf72b9664ef2ce"
+  },
+  {
+    "file": "sg_rma_step5_effect_estimation.py",
+    "bytes": 51399,
+    "sha256": "c4a8892d586fbbf34f898daa6c4fa864381061d869d225afb6f6a8a3505a94ce"
+  },
+  {
+    "file": "simulate_step4_output.py",
+    "bytes": 21368,
+    "sha256": "a275d266a09e7835a145ac00fdc0b02cf0f8da0220ff6afb6e3c7eace8848e9e"
+  },
+  {
+    "file": "stage2_explore.py",
+    "bytes": 25168,
+    "sha256": "435eaf5b1e7fe0d8f6bbf50baf948709883df3f03fdd93f7f72c5a7bc6aad0c3"
+  },
+  {
+    "file": "step5temp.py",
+    "bytes": 60564,
+    "sha256": "2586979c8e5a54626ce16e1efc608ea71f658e778820e61fc1304dfebaf821c4"
+  },
+  {
+    "file": "synthetic_data_generator.py",
+    "bytes": 93320,
+    "sha256": "519f7de6e7d582c2cd43f873ea2b949e3975d2c844b16468ca3ae487e4c64bb2"
+  },
+  {
+    "file": "table2.py",
+    "bytes": 22172,
+    "sha256": "21791a8a04133683a65c7e1cb206d0f1ec1e6a399e148bf66ff59096825e45e7"
+  },
+  {
+    "file": "test.py",
+    "bytes": 82876,
+    "sha256": "d38ed904a460af655a9b7ea41a6ea214de2aca699d1ef9ac050dcc67a029652b"
+  }
+]

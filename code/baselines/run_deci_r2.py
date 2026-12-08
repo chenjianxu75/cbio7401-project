@@ -1,0 +1,178 @@
+"""DECI (Geffner et al. 2022) baseline for experiment A, with Microsoft causica 0.4.5 (DECIModule, PyTorch Lightning).
+
+Settings follow causica's shipped config/lightning/default_gaussian.yaml (Gaussian noise, embedding 32, 2-layer g and
+zeta, prior sparsity lambda 5, Gumbel temperature 0.25, Adam lr 0.01/0.01/0.005, its augmented-Lagrangian schedule) and
+default_data.yaml's batch size 128, as in the author's earlier DECI wrapper. The yaml's
+2000 epochs would be about 94,000 steps at n = 6000; we cap training at --max-steps (default 20,000) and a wall-clock
+limit, and record which one stopped it.
+
+Input: the same imputed table every other method sees. Columns with exactly the values {0, 1} get DECI's Bernoulli
+likelihood; every other column (continuous and categorical codes) is z-scored and treated as continuous.
+Graph read-out: the constrained-free ENCO mode (edge probability > 0.5); if it has a cycle, the lowest-probability edge
+on a remaining cycle is dropped until it is acyclic.
+
+    python run_deci.py --data <imputed.csv> --truth <adj.csv> --out <dir> [--max-steps 20000] [--threads 8]
+"""
+from __future__ import annotations
+
+import argparse
+import copy
+import datetime as dt
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / 'common'))
+from metrics import edge_metrics  # noqa: E402
+
+PARAMS = dict(
+    noise_dist='GAUSSIAN', embedding_size=32, out_dim_g=32, num_layers_g=2, num_layers_zeta=2, init_alpha=0.0,
+    init_rho=1.0, prior_sparsity_lambda=5.0, gumbel_temp=0.25,
+    auglag=dict(lr_update_lag=500, lr_update_lag_best=250,
+                lr_init_dict={'vardist': 0.01, 'functional_relationships': 0.01, 'noise_dist': 0.005},
+                aggregation_period=20, lr_factor=0.1, penalty_progress_rate=0.65, safety_rho=1e13, safety_alpha=1e13,
+                max_lr_down=3, inner_early_stopping_patience=1500, max_outer_steps=100, patience_penalty_reached=5,
+                patience_max_rho=3, penalty_tolerance=1e-5, max_inner_steps=6000),
+    batch_size=128, seed=234)
+
+
+def find_cycle(a):
+    import networkx as nx
+    try:
+        return nx.find_cycle(nx.DiGraph(a))
+    except nx.NetworkXNoCycle:
+        return None
+
+
+def dagify(mode, probs):
+    a = mode.copy().astype(np.uint8)
+    removed = []
+    while True:
+        cyc = find_cycle(a)
+        if cyc is None:
+            return a, removed
+        i, j = min(((u, v) for u, v in cyc), key=lambda e: probs[e[0], e[1]])
+        a[i, j] = 0
+        removed.append([int(i), int(j), float(probs[i, j])])
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--data', required=True)
+    ap.add_argument('--truth', required=True)
+    ap.add_argument('--out', required=True)
+    ap.add_argument('--max-steps', type=int, default=20000)
+    ap.add_argument('--max-minutes', type=float, default=600.0)
+    ap.add_argument('--threads', type=int, default=8)
+    args = ap.parse_args()
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    for name in ('OMP_NUM_THREADS', 'MKL_NUM_THREADS', 'OPENBLAS_NUM_THREADS'):
+        os.environ[name] = str(args.threads)
+
+    import pandas as pd
+    import pytorch_lightning as pl
+    import torch
+    from causica.datasets.causica_dataset_format import Variable
+    from causica.datasets.variable_types import VariableTypeEnum
+    from causica.distributions.noise.joint import ContinuousNoiseDist
+    from causica.lightning.data_modules.basic_data_module import BasicDECIDataModule
+    from causica.lightning.modules.deci_module import DECIModule
+    from causica.training.auglag import AugLagLRConfig
+    torch.set_num_threads(args.threads)
+
+    df = pd.read_csv(args.data)
+    if df.isnull().values.any():
+        raise ValueError('input has missing values')
+    cols = [str(c) for c in df.columns]
+    x = df.to_numpy(dtype=float)
+    binary = [set(np.unique(x[:, j])) <= {0.0, 1.0} for j in range(x.shape[1])]
+    for j, b in enumerate(binary):
+        if not b:
+            sd = x[:, j].std()
+            x[:, j] = (x[:, j] - x[:, j].mean()) / (sd if sd > 0 else 1.0)
+    truth = np.loadtxt(args.truth, delimiter=',').astype(int)
+
+    pl.seed_everything(PARAMS['seed'], workers=True)
+    variables = [Variable(c, c, VariableTypeEnum.BINARY if b else VariableTypeEnum.CONTINUOUS)
+                 for c, b in zip(cols, binary)]
+    dm = BasicDECIDataModule(pd.DataFrame(x, columns=cols), variables, batch_size=PARAMS['batch_size'],
+                             normalize=False)
+    if list(dm.variable_shapes) != cols:
+        raise RuntimeError('causica reordered the variables')
+    module = DECIModule(noise_dist=ContinuousNoiseDist[PARAMS['noise_dist']], embedding_size=PARAMS['embedding_size'],
+                        out_dim_g=PARAMS['out_dim_g'], num_layers_g=PARAMS['num_layers_g'],
+                        num_layers_zeta=PARAMS['num_layers_zeta'], init_alpha=PARAMS['init_alpha'],
+                        init_rho=PARAMS['init_rho'], prior_sparsity_lambda=PARAMS['prior_sparsity_lambda'],
+                        gumbel_temp=PARAMS['gumbel_temp'],
+                        auglag_config=AugLagLRConfig(**copy.deepcopy(PARAMS['auglag'])))
+    class NaNGuard(pl.Callback):
+        """Keeps the last finite parameter state (every `every` steps); if the parameters turn non-finite, restores it
+        and stops. DECI with causica defaults diverged to NaN on n = 6000 tables (MidDim-C, MidDim-D)."""
+        def __init__(self, every=500):
+            self.every, self.good, self.good_step, self.diverged_at = every, None, 0, None
+
+        def on_train_batch_end(self, trainer, pl_module, outputs, batch, batch_idx):
+            step = trainer.global_step
+            if not all(torch.isfinite(p).all() for p in pl_module.parameters()):
+                self.diverged_at = step
+                if self.good is not None:
+                    pl_module.load_state_dict(self.good)
+                trainer.should_stop = True
+            elif step % self.every == 0:
+                self.good = copy.deepcopy(pl_module.state_dict())
+                self.good_step = step
+
+    guard = NaNGuard()
+    trainer = pl.Trainer(accelerator='cpu', devices=1, max_steps=args.max_steps, max_epochs=-1,
+                         max_time=dt.timedelta(minutes=args.max_minutes), logger=False, enable_checkpointing=False,
+                         enable_progress_bar=False, enable_model_summary=False, num_sanity_val_steps=0,
+                         callbacks=[guard])
+    t0 = time.time()
+    fit_error = None
+    try:
+        trainer.fit(module, datamodule=dm)
+    except (ValueError, RuntimeError) as exc:      # NaN inside a forward pass raises before the callback runs
+        fit_error = f'{type(exc).__name__}: {str(exc)[:200]}'
+        guard.diverged_at = guard.diverged_at or int(trainer.global_step)
+        if guard.good is None:
+            raise
+        module.load_state_dict(guard.good)
+    fit_seconds = time.time() - t0
+    with torch.no_grad():
+        dist = module.sem_module.adjacency_module()
+        probs = dist.mean.detach().cpu().double().numpy()
+        mode = (dist.mode.detach().cpu().numpy() > 0.5).astype(np.uint8)
+    nan = bool(np.isnan(probs).any())
+    directed, removed = dagify(mode, np.nan_to_num(probs))
+    sched = module.lr_scheduler
+    inner_done, _ = sched._is_inner_converged()
+    outer_done, _ = sched._is_outer_converged()
+    steps = int(trainer.global_step)
+    stopped_by = ('diverged_restored_last_finite' if guard.diverged_at is not None else
+                  'auglag_converged' if inner_done and outer_done else 'max_steps' if steps >= args.max_steps
+                  else 'max_time' if fit_seconds >= 60 * args.max_minutes - 5 else 'other')
+    pd.DataFrame(directed, index=cols, columns=cols).to_csv(out / 'pred_adj.csv')
+    pd.DataFrame(probs, index=cols, columns=cols).to_csv(out / 'pred_probabilities.csv')
+    import causica
+    res = dict(method='deci', data=str(Path(args.data).resolve()), n=int(x.shape[0]), p=int(x.shape[1]),
+               runtime_sec=fit_seconds, steps=steps, stopped_by=stopped_by, nan_in_probabilities=nan,
+               diverged_at_step=guard.diverged_at, restored_state_step=guard.good_step if guard.diverged_at else None,
+               fit_error=fit_error,
+               cycle_edges_removed=removed, params=PARAMS, max_steps=args.max_steps, threads=args.threads,
+               versions=dict(causica=getattr(causica, '__version__', '?'), torch=torch.__version__,
+                             pytorch_lightning=pl.__version__),
+               metrics=edge_metrics(truth, directed))
+    (out / 'result.json').write_text(json.dumps(res, indent=2))
+    m = res['metrics']
+    print(f"deci: adjF1={m['adjacency_f1']:.4f} oriF1={m['orientation_f1']:.4f} causalAcc={m['causal_accuracy']:.4f} "
+          f"steps={steps} stopped_by={stopped_by} runtime={fit_seconds:.0f}s nan={nan}")
+
+
+if __name__ == '__main__':
+    main()

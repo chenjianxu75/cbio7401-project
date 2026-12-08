@@ -1,0 +1,2 @@
+# Separate local venv for GraN-DAG and the gcastle variants (Python 3.9.13), on top of envs/local.txt
+gcastle==1.0.3
